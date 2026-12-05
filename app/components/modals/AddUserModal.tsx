@@ -787,14 +787,13 @@ export function AddUserModal({
     'loading' | 'empty' | 'available' | 'error'
   >('loading');
 
-  const isISPField = useCallback((field: Field): boolean => {
-    const name = field.name.trim().toLowerCase();
-    const label = field.label.trim().toLowerCase();
-    return (
-      /^(isp|ispid|isp_id|ispids|isp_ids|isps)$/.test(name) ||
-      /^(?:(?:select|choose|assign)\s+)?isps?(?:\s+name)?\s*\*?$/.test(label)
-    );
-  }, []);
+const isISPField = useCallback((field: Field): boolean => {
+  const name = field.name.trim().toLowerCase();
+
+  // ISP Name in Add/Edit ISP must remain a text input.
+  // Only actual ISP reference fields are controlled by ISP availability.
+  return /^(isp|ispid|isp_id|ispids|isp_ids|isps)$/.test(name);
+}, []);
 
   const hasISPField = useMemo(
     () => (fields?.length ? fields : defaultFields).some(isISPField),
